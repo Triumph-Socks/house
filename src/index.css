@@ -1,1 +1,184 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #1c1917;
+  --color-ink-2: #26221e;
+  --color-ink-3: #322d28;
+  --color-paper: #f5f4f0;
+  --color-paper-2: #ece9e2;
+  --color-paper-3: #ddd8cd;
+  --color-gold: #c6a46b;
+  --color-gold-2: #a8874f;
+  --color-gold-soft: #e6d3ac;
+  --color-sage: #8a9478;
+  --color-bp: #0e2a47;
+  --color-bp-2: #1d4e79;
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-tech: "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #14120f;
+  color: var(--color-paper);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(198, 164, 107, 0.85);
+  color: #1c1917;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #14120f; }
+::-webkit-scrollbar-thumb { background: #322d28; border-radius: 8px; border: 2px solid #14120f; }
+::-webkit-scrollbar-thumb:hover { background: #c6a46b; }
+
+/* ---------- time-of-day range slider ---------- */
+.tod-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    #1a2333 0%,
+    #4a3f52 18%,
+    #f0c48f 27%,
+    #e7e3d9 42%,
+    #e7e3d9 60%,
+    #f0c48f 74%,
+    #4a3f52 84%,
+    #1a2333 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.tod-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f5f4f0;
+  border: 3px solid #c6a46b;
+  box-shadow: 0 0 0 4px rgba(198, 164, 107, 0.22), 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease;
+}
+.tod-slider::-webkit-slider-thumb:hover { transform: scale(1.25); }
+.tod-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f5f4f0;
+  border: 3px solid #c6a46b;
+  box-shadow: 0 0 0 4px rgba(198, 164, 107, 0.22);
+}
+
+/* ---------- generic range (estimator) ---------- */
+.est-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 99px;
+  background: #d5cfc2;
+  outline: none;
+}
+.est-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1c1917;
+  border: 3px solid #c6a46b;
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+.est-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.est-slider::-moz-range-thumb {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: #1c1917; border: 3px solid #c6a46b; cursor: grab;
+}
+
+/* ---------- atmosphere overlays ---------- */
+.noise-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 9s steps(6) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -2%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  background: radial-gradient(ellipse 120% 90% at 50% 42%, transparent 55%, rgba(12, 10, 8, 0.34) 100%);
+}
+
+/* ---------- motion primitives ---------- */
+@keyframes cueDrop {
+  0% { transform: translateY(-100%); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+.cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c6a46b;
+  animation: cueDrop 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.hotspot-ring { animation: pulseRing 2.2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite; }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.float-slow { animation: floatY 5.5s ease-in-out infinite; }
+
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinSlow 14s linear infinite; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: riseIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(245, 244, 240, 0.42);
+  color: transparent;
+}
+
+/* hotspot marker (drei Html) */
+.hs-marker {
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  user-select: none;
+}
